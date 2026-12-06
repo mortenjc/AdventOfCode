@@ -8,8 +8,9 @@ def slnget(filename):
     try:
         with open(infile) as fin:
             lines = ((fin.read().strip()).split('\n'))
-            assert len(lines) == 1
-            return list(map(int, lines[0].split()))
+            Sol = list(map(int, lines[0].split()))
+            assert len(Sol) == 2
+            return Sol
     except:
         return [-1, -1]
 
