@@ -40,6 +40,13 @@ for i in range(len(P)):
 
 S1 = max
 
+for x, y in P:
+    # if x == 94967 and y > 50084:
+    if 94900 < x <= 94967 and y > 50084:
+        print(x,y)
+        print()
+
+
 
 
 print("------------- A -------------")
