@@ -61,18 +61,25 @@ def main(infile, Solution=[-1, -1]):
     print(cnt)
     maxval = max(cnt[x] for x in cnt)
     res = [x for x in cnt if cnt[x] == maxval]
-
     print(f'guard {best} sleeps {sleeps}, minute {res[0]}')
     S1 = res[0] * int(best)
-            
 
+    g = ''
+    k = ''
+    s = 0
+    for guard in D:
+        cnt = Counter(D[guard])
+        maxkey = max(cnt, key=cnt.get)
+        maxval = cnt[maxkey]
+        if maxval > s:
+            res = max(cnt, key=cnt.get)
+            s = maxval
+            g = guard
+            k = maxkey
+        print(f'guard {guard}, maxkey {res}, maxval {maxval} ')
+    print(g,s, k)
+    S2 = int(g)*int(k)
 
-
-
-   
-   
-    
-  
 
     print(infile)
     print("------------- A -------------")
