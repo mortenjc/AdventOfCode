@@ -2,7 +2,8 @@
 
 
 def slnget(filename):
-    assert filename[-3:] == 'txt'
+    if filename.endswith('.'):
+        filename += 'txt'
     infile = filename[:-3] + 'sol'
     print(infile)
     try:
